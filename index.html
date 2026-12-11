@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zinster Bistro</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* LOGOUT POPUP */
+        .logout-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .logout-overlay.active {
+            display: flex;
+        }
+
+        .logout-box {
+            width: 100%;
+            max-width: 380px;
+            background: #2a120a;
+            border: 1px solid #e4b84f;
+            border-radius: 14px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px #0009;
+        }
+
+        .logout-box h2 {
+            color: #f7d987;
+            margin-bottom: 12px;
+        }
+
+        .logout-box p {
+            color: #fff4d4;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .logout-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .logout-buttons button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 22px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cancel-logout {
+            background: transparent;
+            color: #f7d987;
+            border: 1px solid #e4b84f;
+        }
+
+        .confirm-logout {
+            background: linear-gradient(135deg, #f7d987, #dba536);
+            color: #261405;
+            border: none;
+        }
+
+        /* TABLE SECTION */
+        .menu-table {
+            padding: 60px 7%;
+            background: #210600;
+            color: #fff4d4;
+            text-align: center;
+        }
+
+        .menu-table h2,
+        .media-section h2 {
+            color: #e4b84f;
+            margin-bottom: 25px;
+        }
+
+        .menu-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .menu-table th,
+        .menu-table td {
+            border: 1px solid #e4b84f;
+            padding: 15px;
+        }
+
+        .menu-table th {
+            background: #e4b84f;
+            color: #160900;
+        }
+
+        .menu-table td {
+            background: #291201;
+        }
+
+        /* MEDIA SECTION */
+        .media-section {
+            padding: 60px 7%;
+            background: #160900;
+            color: #fff4d4;
+            text-align: center;
+        }
+
+        .media-section video {
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid #e4b84f;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .menu-table {
+                overflow-x: auto;
+            }
+
+            .menu-table table {
+                min-width: 500px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<header class="navbar">
+    <a href="#" class="logo">
+        <span class="utensil">🍴</span>
+        <span class="logo-text">
+            <strong>ZINSTER</strong>
+            <small>B I S T R O</small>
+        </span>
+        <span class="utensil">🍴</span>
+    </a>
+
+    <nav>
+        <a href="#" class="active">Home</a>
+        <a href="products.html">Products and Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About us</a>
+        <a href="contact.html">Contact Information</a>
+    </nav>
+
+    <a href="login.html" class="gold-btn header-btn" id="authButton">
+        Get Started →
+    </a>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">GOOD FOOD <span>•</span> GREAT MOOD</p>
+            <div class="gold-line"></div>
+
+            <h1>Where Every Bite Feels Like Luxury</h1>
+
+            <div class="gold-line"></div>
+
+            <p class="hero-description">
+                Experience rich flavors, elegant dining,
+                and food crafted with passion. At Zinster
+                Bistro, we turn simple moments into
+                unforgettable meals.
+            </p>
+
+            <a href="login.html" class="gold-btn">Order Now →</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="hero.png" alt="Zinster Bistro signature food">
+        </div>
+    </section>
+
+    <!-- PRODUCTS AND SERVICES -->
+    <section class="products section" id="products">
+
+        <div class="section-heading">
+            <p class="eyebrow">OUR MENU</p>
+            <h2>Products and Services</h2>
+            <p>Delicious food. Perfectly served.</p>
+        </div>
+
+        <div class="categories">
+            <button class="category active" data-filter="all">All</button>
+            <button class="category" data-filter="main">Main Dishes</button>
+            <button class="category" data-filter="snacks">Snacks</button>
+            <button class="category" data-filter="desserts">Desserts</button>
+            <button class="category" data-filter="drinks">Drinks</button>
+        </div>
+
+        <div class="product-grid">
+
+            <!-- MAIN DISHES -->
+            <article class="product-card" data-category="main">
+                <img src="STEAK.jpg" alt="Steak">
+                <div class="product-info">
+                    <h3>Steak</h3>
+                    <p>₱250</p>
+                    <a href="#pricing" aria-label="Steak price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="main">
+                <img src="CHICKEN WINGS.jpg" alt="Chicken Wings">
+                <div class="product-info">
+                    <h3>Chicken Wings</h3>
+                    <p>₱120</p>
+                    <a href="#pricing" aria-label="Chicken Wings price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="main">
+                <img src="PORK BELLY.avif" alt="Pork Belly">
+                <div class="product-info">
+                    <h3>Pork Belly</h3>
+                    <p>₱180</p>
+                    <a href="#pricing" aria-label="Pork Belly price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="main">
+                <img src="GRILLED CHICKEN.jpg" alt="Grilled Chicken">
+                <div class="product-info">
+                    <h3>Grilled Chicken</h3>
+                    <p>₱160</p>
+                    <a href="#pricing" aria-label="Grilled Chicken price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="main">
+                <img src="SPAGETTI.jpg" alt="Spaghetti">
+                <div class="product-info">
+                    <h3>Spaghetti</h3>
+                    <p>₱140</p>
+                    <a href="#pricing" aria-label="Spaghetti price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="main">
+                <img src="FRIED CHICKEN.avif" alt="Fried Chicken">
+                <div class="product-info">
+                    <h3>Fried Chicken</h3>
+                    <p>₱130</p>
+                    <a href="#pricing" aria-label="Fried Chicken price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="main">
+                <img src="BIHON EXPRESS.jpg" alt="Bihon Express">
+                <div class="product-info">
+                    <h3>Bihon Express</h3>
+                    <p>₱120</p>
+                    <a href="#pricing" aria-label="Bihon Express price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="main">
+                <img src="CARBONARA.jpg" alt="Carbonara">
+                <div class="product-info">
+                    <h3>Carbonara</h3>
+                    <p>₱150</p>
+                    <a href="#pricing" aria-label="Carbonara price">↗</a>
+                </div>
+            </article>
+
+            <!-- SNACKS -->
+            <article class="product-card" data-category="snacks">
+                <img src="BURGER.avif" alt="Burger">
+                <div class="product-info">
+                    <h3>Burger</h3>
+                    <p>₱150</p>
+                    <a href="#pricing" aria-label="Burger price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="snacks">
+                <img src="FRIES.avif" alt="French Fries">
+                <div class="product-info">
+                    <h3>Fries</h3>
+                    <p>₱80</p>
+                    <a href="#pricing" aria-label="Fries price">↗</a>
+                </div>
+            </article>
+
+            <!-- DESSERTS -->
+            <article class="product-card" data-category="desserts">
+                <img src="ICE CREAM.jpg" alt="Ice Cream">
+                <div class="product-info">
+                    <h3>Ice Cream</h3>
+                    <p>₱70</p>
+                    <a href="#pricing" aria-label="Ice Cream price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="desserts">
+                <img src="HALOHALO.jpg" alt="Halo-halo">
+                <div class="product-info">
+                    <h3>Halo-halo</h3>
+                    <p>₱90</p>
+                    <a href="#pricing" aria-label="Halo-halo price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="desserts">
+                <img src="CHOCOLATE WAFFLE.webp" alt="Chocolate Waffle">
+                <div class="product-info">
+                    <h3>Waffle Chocolate</h3>
+                    <p>₱100</p>
+                    <a href="#pricing" aria-label="Waffle price">↗</a>
+                </div>
+            </article>
+
+            <!-- DRINKS -->
+            <article class="product-card" data-category="drinks">
+                <img src="WINE.jpg" alt="Wine">
+                <div class="product-info">
+                    <h3>Wine</h3>
+                    <p>₱200</p>
+                    <a href="#pricing" aria-label="Wine price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="drinks">
+                <img src="JUICE.jpg" alt="Juice">
+                <div class="product-info">
+                    <h3>Juice</h3>
+                    <p>₱60</p>
+                    <a href="#pricing" aria-label="Juice price">↗</a>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="drinks">
+                <img src="COKE.jpg" alt="Coke">
+                <div class="product-info">
+                    <h3>Coke</h3>
+                    <p>₱50</p>
+                    <a href="#pricing" aria-label="Coke price">↗</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing section" id="pricing">
+
+        <div class="pricing-intro">
+            <p class="eyebrow">GOOD FOOD, GREAT VALUE</p>
+            <h2>Pricing</h2>
+            <p>Great taste doesn't have to be expensive.</p>
+            <a href="#products" class="outline-btn">View Full Menu →</a>
+        </div>
+
+        <div class="price-card">
+            <span class="price-icon">♨</span>
+            <h3>Main Dishes</h3>
+            <p>Steak <span>₱250</span></p>
+            <p>Chicken Wings <span>₱120</span></p>
+            <p>Pork Belly <span>₱180</span></p>
+            <p>Grilled Chicken <span>₱160</span></p>
+            <p>Spaghetti <span>₱140</span></p>
+            <p>Fried Chicken <span>₱130</span></p>
+            <p>Bihon Express <span>₱120</span></p>
+            <p>Carbonara <span>₱150</span></p>
+        </div>
+
+        <div class="price-card">
+            <span class="price-icon">♜</span>
+            <h3>Snacks</h3>
+            <p>Burger <span>₱150</span></p>
+            <p>Fries <span>₱80</span></p>
+
+            <div class="price-note">
+                Fresh Ingredients<br>
+                Premium Taste<br>
+                Always.
+            </div>
+        </div>
+
+        <div class="price-card">
+            <span class="price-icon">♧</span>
+            <h3>Desserts</h3>
+            <p>Ice Cream <span>₱70</span></p>
+            <p>Halo-halo <span>₱90</span></p>
+            <p>Waffle Chocolate <span>₱100</span></p>
+        </div>
+
+        <div class="price-card">
+            <span class="price-icon">♙</span>
+            <h3>Drinks</h3>
+            <p>Wine <span>₱200</span></p>
+            <p>Juice <span>₱60</span></p>
+            <p>Coke <span>₱50</span></p>
+        </div>
+
+    </section>
+
+    <!-- ABOUT ZINSTER BISTRO -->
+    <section class="about" id="about">
+
+        <div class="about-image">
+            <img src="ABOUT.png" alt="Zinster Bistro restaurant">
+        </div>
+
+        <div class="about-content">
+            <p class="eyebrow">OUR STORY</p>
+            <h2>About Zinster Bistro</h2>
+
+            <p>
+                Zinster Bistro is more than just a restaurant —
+                it's a place where great food brings people together.
+                We started with a simple dream: to create a dining
+                experience that feels like home, but with a touch of luxury.
+            </p>
+
+            <p>
+                Using fresh ingredients, bold flavors, and a passion
+                for cooking, we serve dishes that make every moment
+                special. Whether it's a casual meal or a celebration,
+                Zinster Bistro is here to make it memorable.
+            </p>
+        </div>
+
+        <div class="about-features">
+
+            <div class="feature">
+                <span>♧</span>
+                <div>
+                    <h3>Fresh Ingredients</h3>
+                    <p>We use fresh, quality ingredients in every dish.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span>♡</span>
+                <div>
+                    <h3>Passion in Every Dish</h3>
+                    <p>Each meal is crafted with care and dedication.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span>♧</span>
+                <div>
+                    <h3>A Place for Everyone</h3>
+                    <p>Good food, great company, perfect moments.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TABLE SECTION -->
+    <section class="menu-table">
+
+        <p class="eyebrow">OUR MENU DETAILS</p>
+        <h2>Product Information Table</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>P001</td>
+                    <td>Steak</td>
+                    <td>Main Dish</td>
+                    <td>₱250</td>
+                </tr>
+
+                <tr>
+                    <td>P002</td>
+                    <td>Chicken Wings</td>
+                    <td>Main Dish</td>
+                    <td>₱120</td>
+                </tr>
+
+                <tr>
+                    <td>P003</td>
+                    <td>Burger</td>
+                    <td>Snacks</td>
+                    <td>₱150</td>
+                </tr>
+
+                <tr>
+                    <td>P004</td>
+                    <td>Fries</td>
+                    <td>Snacks</td>
+                    <td>₱80</td>
+                </tr>
+
+                <tr>
+                    <td>P005</td>
+                    <td>Ice Cream</td>
+                    <td>Desserts</td>
+                    <td>₱70</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+    <!-- MEDIA SECTION -->
+    <section class="media-section">
+
+        <p class="eyebrow">WATCH AND EXPLORE</p>
+        <h2>Our Bistro Video</h2>
+
+        <p>
+            Discover the food and experience of Zinster Bistro.
+        </p>
+
+        <video controls>
+            <source src="media.mp4" type="video/mp4">
+            Your browser does not support the video element.
+        </video>
+
+    </section>
+
+</main>
+
+<!-- LOGOUT CONFIRMATION POPUP -->
+<div class="logout-overlay" id="logoutPopup">
+    <div class="logout-box">
+        <h2>Confirm Logout</h2>
+        <p>Are you sure you want to log out?</p>
+
+        <div class="logout-buttons">
+            <button class="cancel-logout" onclick="closeLogoutPopup()">NO</button>
+            <button class="confirm-logout" onclick="confirmLogout()">YES</button>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>ZINSTER BISTRO <span>•</span> GOOD FOOD <span>•</span> GREAT MOOD</p>
+
+    <div class="socials">
+        <a href="#about" aria-label="Facebook">f</a>
+        <a href="#about" aria-label="Instagram">◎</a>
+        <a href="#about" aria-label="TikTok">♪</a>
+    </div>
+</footer>
+
+<script>
+    // CATEGORY FILTER
+    const categoryButtons = document.querySelectorAll(".category");
+    const productCards = document.querySelectorAll(".product-card");
+
+    categoryButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            const filter = button.dataset.filter;
+
+            categoryButtons.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            productCards.forEach(card => {
+                const matches =
+                    filter === "all" ||
+                    card.dataset.category === filter;
+
+                card.style.display = matches ? "block" : "none";
+            });
+        });
+    });
+
+    // UPDATE LOGIN / LOGOUT BUTTON
+    function updateAuthButton() {
+        const authButton = document.getElementById("authButton");
+        const loggedIn = localStorage.getItem("zinsterLoggedIn");
+
+        if (loggedIn) {
+            authButton.textContent = "Log Out";
+            authButton.href = "#";
+        } else {
+            authButton.textContent = "Get Started →";
+            authButton.href = "login.html";
+        }
+    }
+
+    // OPEN LOGOUT POPUP
+    function openLogoutPopup() {
+        document.getElementById("logoutPopup").classList.add("active");
+    }
+
+    // CLOSE LOGOUT POPUP
+    function closeLogoutPopup() {
+        document.getElementById("logoutPopup").classList.remove("active");
+    }
+
+    // CONFIRM LOGOUT
+    function confirmLogout() {
+        localStorage.removeItem("zinsterLoggedIn");
+        window.location.href = "index.html";
+    }
+
+    // LOGOUT BUTTON CLICK
+    document.getElementById("authButton").addEventListener("click", function(event) {
+        const loggedIn = localStorage.getItem("zinsterLoggedIn");
+
+        if (loggedIn) {
+            event.preventDefault();
+            openLogoutPopup();
+        }
+    });
+
+    // CHECK LOGIN STATUS WHEN PAGE LOADS
+    updateAuthButton();
+</script>
+
+</body>
+</html>

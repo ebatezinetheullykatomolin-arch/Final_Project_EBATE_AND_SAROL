@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zinster Bistro | Checkout</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+
+    /* SAME BACKGROUND AS LOGIN PAGE */
+    background:
+        linear-gradient(rgba(20, 0, 0, .45), rgba(20, 0, 0, .45)),
+        url("hero.png") center/cover no-repeat;
+
+    background-attachment: fixed;
+    color: #fff4d4;
+    min-height: 100vh;
+}
+
+header {
+    background: rgba(24, 10, 2, .95);
+    border-bottom: 1px solid #e4b84f;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #e4b84f;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+header a {
+    color: #f7d987;
+    text-decoration: none;
+}
+
+.page-title {
+    text-align: center;
+    padding: 40px 15px 25px;
+}
+
+.page-title p {
+    color: #e4b84f;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.page-title h1 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    color: #f7d987;
+    margin: 12px 0;
+}
+
+.page-title span {
+    color: #c9b8a5;
+    font-size: 14px;
+}
+
+.checkout-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 25px;
+}
+
+.checkout-card {
+    background: rgba(42, 18, 10, .94);
+    border: 1px solid #8c642e;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.checkout-card h2 {
+    color: #f7d987;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #e8d8bd;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    background: #180a02;
+    border: 1px solid #78542c;
+    border-radius: 7px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #e4b84f;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #180a02;
+    border: 1px solid #72502d;
+    border-radius: 9px;
+    padding: 15px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.payment-option:hover {
+    border-color: #e4b84f;
+}
+
+.payment-option input {
+    accent-color: #e4b84f;
+    width: 18px;
+    height: 18px;
+}
+
+.payment-option strong {
+    color: #f7d987;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.payment-option small {
+    color: #c9b8a5;
+}
+
+.payment-details {
+    display: none;
+    background: #180a02;
+    border: 1px solid #e4b84f;
+    padding: 18px;
+    border-radius: 9px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.payment-details.active {
+    display: block;
+}
+
+.payment-details h3 {
+    color: #f7d987;
+    margin-bottom: 10px;
+}
+
+.payment-qr {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    display: block;
+    margin: 15px auto;
+    background: white;
+    padding: 8px;
+    border-radius: 10px;
+    border: 2px solid #e4b84f;
+}
+
+.payment-details p {
+    color: #c9b8a5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #68452b;
+    font-size: 14px;
+}
+
+.order-item span:last-child {
+    color: #f7d987;
+    white-space: nowrap;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+    font-size: 17px;
+}
+
+.total-row strong {
+    color: #f7d987;
+    font-size: 22px;
+}
+
+.place-order {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #f7d987, #dba536);
+    color: #261405;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.place-order:hover {
+    filter: brightness(1.1);
+}
+
+.back-cart {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #f7d987;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.success {
+    display: none;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 35px;
+    text-align: center;
+    background: rgba(42, 18, 10, .96);
+    border: 1px solid #e4b84f;
+    border-radius: 12px;
+}
+
+.success.active {
+    display: block;
+}
+
+.success h2 {
+    color: #f7d987;
+    margin: 15px 0;
+}
+
+.success p {
+    line-height: 1.8;
+    color: #e8d8bd;
+}
+
+.success a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 20px;
+    background: #e4b84f;
+    color: #261405;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width: 750px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title h1 {
+        font-size: 28px;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ ZINSTER BISTRO</div>
+    <a href="products.html">← Back to Menu</a>
+</header>
+
+<div class="page-title">
+    <p>COMPLETE YOUR ORDER</p>
+    <h1>Checkout & Payment</h1>
+    <span>Please provide your delivery information.</span>
+</div>
+
+<div class="checkout-container" id="checkoutContainer">
+
+    <div>
+
+        <!-- CUSTOMER INFORMATION -->
+        <section class="checkout-card">
+            <h2>01. Customer Information</h2>
+
+            <form id="checkoutForm">
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="customerName"
+                    placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Number *</label>
+                    <input type="tel" id="customerPhone"
+                    placeholder="09XXXXXXXXX"
+                    pattern="09[0-9]{9}" maxlength="11" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Complete Delivery Address *</label>
+                    <textarea id="customerAddress"
+                    placeholder="House number, street, barangay, city, province"
+                    required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Landmark (Optional)</label>
+                    <input type="text" id="customerLandmark"
+                    placeholder="Example: Near school or convenience store">
+                </div>
+
+                <!-- PAYMENT METHOD -->
+                <section class="checkout-card" style="padding:18px; margin:25px 0 0;">
+                    <h2>02. Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                        value="Cash on Delivery" required>
+                        <span>
+                            <strong>💵 Cash on Delivery</strong>
+                            <small>Pay when your order arrives.</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="GCash">
+                        <span>
+                            <strong>GCash</strong>
+                            <small>Pay using your GCash wallet.</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="Maya">
+                        <span>
+                            <strong>Maya</strong>
+                            <small>Pay using your Maya wallet.</small>
+                        </span>
+                    </label>
+
+                    <div class="payment-details" id="gcashDetails">
+                        <h3>GCash Payment</h3>
+                        <p>Scan this QR code to pay using GCash.</p>
+
+                        <img src="gcash.jpg"
+                             alt="GCash QR Code"
+                             class="payment-qr">
+
+                        <p>Use your GCash app to scan and pay.</p>
+                    </div>
+
+                    <div class="payment-details" id="mayaDetails">
+                        <h3>Maya Payment</h3>
+                        <p>Scan this QR code to pay using Maya.</p>
+
+                        <img src="maya.webp"
+                             alt="Maya QR Code"
+                             class="payment-qr">
+
+                        <p>Use your Maya app to scan and pay.</p>
+                    </div>
+
+                    <div class="payment-details" id="codDetails">
+                        <h3>Cash on Delivery</h3>
+                        <p>
+                            Please prepare the exact payment amount
+                            when your order arrives.
+                        </p>
+                    </div>
+                </section>
+
+                <button type="submit" class="place-order">
+                    PLACE ORDER
+                </button>
+
+            </form>
+
+            <a href="products.html" class="back-cart">
+                ← Continue Shopping
+            </a>
+        </section>
+
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <aside>
+        <section class="checkout-card">
+            <h2>03. Order Summary</h2>
+
+            <div id="orderItems"></div>
+
+            <div class="total-row">
+                <span>Total Amount</span>
+                <strong id="grandTotal">₱0.00</strong>
+            </div>
+        </section>
+    </aside>
+
+</div>
+
+<!-- ORDER SUCCESS -->
+<div class="success" id="successMessage">
+    <div style="font-size:45px;">🏅</div>
+    <h2>Order Successfully Placed!</h2>
+    <p id="confirmationDetails"></p>
+    <a href="products.html">Back to Menu</a>
+</div>
+
+<script>
+
+// CHECK LOGIN
+const loggedIn = localStorage.getItem("zinsterLoggedIn");
+
+if (!loggedIn) {
+    alert("Please log in first.");
+    window.location.href = "login.html";
+}
+
+// GET CART
+function getCart() {
+    try {
+        const cart = JSON.parse(localStorage.getItem("zinsterCart")) || [];
+        return Array.isArray(cart) ? cart : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+let cart = getCart();
+
+// CHECK EMPTY CART
+if (cart.length === 0) {
+    alert("Your cart is empty!");
+    window.location.href = "products.html";
+}
+
+// COMPUTE TOTAL
+function getTotal() {
+    return cart.reduce((sum, item) => {
+        return sum + (Number(item.price) * Number(item.quantity));
+    }, 0);
+}
+
+// DISPLAY ORDER SUMMARY
+function displayOrder() {
+    const orderItems = document.getElementById("orderItems");
+
+    orderItems.innerHTML = "";
+
+    cart.forEach(item => {
+        const subtotal = Number(item.price) * Number(item.quantity);
+
+        const row = document.createElement("div");
+        row.className = "order-item";
+
+        const name = document.createElement("span");
+        name.textContent = `${item.name} × ${item.quantity}`;
+
+        const price = document.createElement("span");
+        price.textContent = "₱" + subtotal.toFixed(2);
+
+        row.append(name, price);
+        orderItems.appendChild(row);
+    });
+
+    document.getElementById("grandTotal").textContent =
+        "₱" + getTotal().toFixed(2);
+}
+
+displayOrder();
+
+// SHOW PAYMENT DETAILS
+document.querySelectorAll('input[name="payment"]').forEach(radio => {
+
+    radio.addEventListener("change", function() {
+
+        document.querySelectorAll(".payment-details").forEach(section => {
+            section.classList.remove("active");
+        });
+
+        if (this.value === "GCash") {
+            document.getElementById("gcashDetails").classList.add("active");
+        }
+        else if (this.value === "Maya") {
+            document.getElementById("mayaDetails").classList.add("active");
+        }
+        else if (this.value === "Cash on Delivery") {
+            document.getElementById("codDetails").classList.add("active");
+        }
+
+    });
+
+});
+
+// PLACE ORDER
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (!loggedIn) {
+        alert("Please log in first.");
+        return;
+    }
+
+    cart = getCart();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        window.location.href = "products.html";
+        return;
+    }
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+    const landmark = document.getElementById("customerLandmark").value.trim();
+
+    const payment = document.querySelector('input[name="payment"]:checked');
+
+    if (!payment) {
+        alert("Please select a payment method.");
+        return;
+    }
+
+    const order = {
+        orderNumber: "ZB-" + Date.now(),
+        customerEmail: loggedIn,
+        customerName: name,
+        phone: phone,
+        address: address,
+        landmark: landmark,
+        paymentMethod: payment.value,
+        items: cart,
+        total: getTotal(),
+        orderDate: new Date().toLocaleString(),
+        status: "Pending"
+    };
+
+    // SAVE ORDER HISTORY
+    let orders = [];
+
+    try {
+        orders = JSON.parse(localStorage.getItem("zinsterOrders")) || [];
+        if (!Array.isArray(orders)) orders = [];
+    } catch (error) {
+        orders = [];
+    }
+
+    orders.push(order);
+
+    localStorage.setItem("zinsterOrders", JSON.stringify(orders));
+
+    // CLEAR CART AFTER ORDER
+    localStorage.removeItem("zinsterCart");
+
+    // HIDE CHECKOUT AND SHOW SUCCESS
+    document.getElementById("checkoutContainer").style.display = "none";
+    document.querySelector(".page-title").style.display = "none";
+
+    document.getElementById("confirmationDetails").textContent =
+        "Thank you, " + name +
+        "! Your order number is " + order.orderNumber +
+        ". Payment method: " + payment.value +
+        ". Total: ₱" + order.total.toFixed(2) +
+        ". Your order is currently pending.";
+
+    document.getElementById("successMessage").classList.add("active");
+
+});
+
+</script>
+
+</body>
+</html>

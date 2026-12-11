@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zinster Bistro | Products and Services</title>
+    <link rel="stylesheet" href="products.css">
+
+    <style>
+        /* LOGOUT CONFIRMATION POPUP */
+        .logout-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .75);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .logout-overlay.active {
+            display: flex;
+        }
+
+        .logout-box {
+            width: 100%;
+            max-width: 380px;
+            background: #2a120a;
+            border: 1px solid #e4b84f;
+            border-radius: 14px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px #0009;
+        }
+
+        .logout-box h2 {
+            color: #f7d987;
+            font-family: Georgia, serif;
+            margin-bottom: 12px;
+        }
+
+        .logout-box p {
+            color: #fff4d4;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .logout-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .logout-buttons button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 22px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cancel-logout {
+            background: transparent;
+            color: #f7d987;
+            border: 1px solid #e4b84f;
+        }
+
+        .confirm-logout {
+            background: linear-gradient(135deg, #f7d987, #dba536);
+            color: #261405;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="index.html" class="logo">✦ ZINSTER BISTRO</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Products & Services</a>
+            <a href="index.html#about">About Us</a>
+            <a href="login.html" class="login-btn" id="authButton">Log In</a>
+        </nav>
+    </header>
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">WELCOME TO ZINSTER BISTRO</p>
+            <h1>Our Products & Services</h1>
+            <p>
+                Discover delicious meals, refreshing drinks, and sweet treats.
+                Every bite is made to make your day special!
+            </p>
+            <a href="#products" class="explore-btn">EXPLORE OUR MENU</a>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products-section" id="products">
+
+        <div class="section-heading">
+            <p>MADE WITH LOVE</p>
+            <h2>Our Delicious Menu</h2>
+            <span>Choose your favorites and enjoy every moment.</span>
+        </div>
+
+        <div class="product-grid">
+
+            <!-- 1 STEAK -->
+            <div class="product-card">
+                <img src="STEAK.jpg" alt="Steak" loading="lazy">
+                <div class="product-info">
+                    <h3>Steak</h3>
+                    <p>Enjoy a juicy, flavorful steak grilled to perfection. Treat yourself today!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱250.00</span>
+                        <button onclick="orderNow('Steak',250)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 CHICKEN WINGS -->
+            <div class="product-card">
+                <img src="CHICKEN WINGS.jpg" alt="Chicken Wings" loading="lazy">
+                <div class="product-info">
+                    <h3>Chicken Wings</h3>
+                    <p>Crispy, delicious, and full of flavor. One bite is never enough!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱120.00</span>
+                        <button onclick="orderNow('Chicken Wings',120)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 PORK BELLY -->
+            <div class="product-card">
+                <img src="PORK BELLY.avif" alt="Pork Belly" loading="lazy">
+                <div class="product-info">
+                    <h3>Pork Belly</h3>
+                    <p>Enjoy tender, savory goodness that will keep you coming back for more!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱180.00</span>
+                        <button onclick="orderNow('Pork Belly',180)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 GRILLED CHICKEN -->
+            <div class="product-card">
+                <img src="GRILLED CHICKEN.jpg" alt="Grilled Chicken" loading="lazy">
+                <div class="product-info">
+                    <h3>Grilled Chicken</h3>
+                    <p>Smoky, juicy, and perfectly grilled. A meal worth enjoying!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱150.00</span>
+                        <button onclick="orderNow('Grilled Chicken',150)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 SPAGHETTI -->
+            <div class="product-card">
+                <img src="SPAGETTI.jpg" alt="Spaghetti" loading="lazy">
+                <div class="product-info">
+                    <h3>Spaghetti</h3>
+                    <p>Delicious pasta with a satisfying taste. Make every meal special!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱100.00</span>
+                        <button onclick="orderNow('Spaghetti',100)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 FRIED CHICKEN -->
+            <div class="product-card">
+                <img src="FRIED CHICKEN.avif" alt="Fried Chicken" loading="lazy">
+                <div class="product-info">
+                    <h3>Fried Chicken</h3>
+                    <p>Golden, crispy, and tasty. Enjoy your favorite comfort food!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱120.00</span>
+                        <button onclick="orderNow('Fried Chicken',120)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 BIHON EXPRESS -->
+            <div class="product-card">
+                <img src="BIHON EXPRESS.jpg" alt="Bihon Express" loading="lazy">
+                <div class="product-info">
+                    <h3>Bihon Express</h3>
+                    <p>A Filipino favorite packed with delicious flavors. Try it today!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱90.00</span>
+                        <button onclick="orderNow('Bihon Express',90)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 CARBONARA -->
+            <div class="product-card">
+                <img src="CARBONARA.jpg" alt="Carbonara" loading="lazy">
+                <div class="product-info">
+                    <h3>Carbonara</h3>
+                    <p>Creamy, rich, and delicious pasta made for your cravings!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱130.00</span>
+                        <button onclick="orderNow('Carbonara',130)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9 BURGER -->
+            <div class="product-card">
+                <img src="BURGER.avif" alt="Burger" loading="lazy">
+                <div class="product-info">
+                    <h3>Burger</h3>
+                    <p>Juicy, tasty, and satisfying. Take a big bite of happiness!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱85.00</span>
+                        <button onclick="orderNow('Burger',85)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 FRIES -->
+            <div class="product-card">
+                <img src="FRIES.avif" alt="Fries" loading="lazy">
+                <div class="product-info">
+                    <h3>Fries</h3>
+                    <p>Golden and crispy fries that make every snack time better!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱60.00</span>
+                        <button onclick="orderNow('Fries',60)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11 ICE CREAM -->
+            <div class="product-card">
+                <img src="ICE CREAM.jpg" alt="Ice Cream" loading="lazy">
+                <div class="product-info">
+                    <h3>Ice Cream</h3>
+                    <p>Sweeten your day with a delightful and creamy treat!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱50.00</span>
+                        <button onclick="orderNow('Ice Cream',50)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12 HALO-HALO -->
+            <div class="product-card">
+                <img src="HALOHALO.jpg" alt="Halo-Halo" loading="lazy">
+                <div class="product-info">
+                    <h3>Halo-Halo</h3>
+                    <p>Cool, colorful, and refreshing. Enjoy a Filipino classic!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱75.00</span>
+                        <button onclick="orderNow('Halo-Halo',75)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 13 CHOCOLATE WAFFLE -->
+            <div class="product-card">
+                <img src="CHOCOLATE WAFFLE.webp" alt="Chocolate Waffle" loading="lazy">
+                <div class="product-info">
+                    <h3>Chocolate Waffle</h3>
+                    <p>Warm, fluffy, and topped with chocolate. Your sweet escape awaits!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱90.00</span>
+                        <button onclick="orderNow('Chocolate Waffle',90)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14 WINE -->
+            <div class="product-card">
+                <img src="WINE.jpg" alt="Wine" loading="lazy">
+                <div class="product-info">
+                    <h3>Wine</h3>
+                    <p>Make special moments memorable with a relaxing dining experience.</p>
+                    <div class="product-bottom">
+                        <span class="price">₱180.00</span>
+                        <button onclick="orderNow('Wine',180)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15 JUICE -->
+            <div class="product-card">
+                <img src="JUICE.jpg" alt="Juice" loading="lazy">
+                <div class="product-info">
+                    <h3>Juice</h3>
+                    <p>Enjoy a refreshing fruity drink to brighten up your day!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱45.00</span>
+                        <button onclick="orderNow('Juice',45)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 16 COKE -->
+            <div class="product-card">
+                <img src="COKE.jpg" alt="Coke" loading="lazy">
+                <div class="product-info">
+                    <h3>Coke</h3>
+                    <p>Refresh yourself with a cold drink alongside your favorite meal!</p>
+                    <div class="product-bottom">
+                        <span class="price">₱35.00</span>
+                        <button onclick="orderNow('Coke',35)">ADD+</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>ZINSTER BISTRO</h3>
+        <p>Good food brings people together.</p>
+        <p>© 2026 Zinster Bistro. All Rights Reserved.</p>
+    </footer>
+
+    <!-- CART BUTTON -->
+    <button class="cart-float" onclick="openCart()">
+        🛒 MY CART
+        <span id="cartCount">0</span>
+    </button>
+
+    <!-- CART OVERLAY -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+    <!-- SIDEBAR CART -->
+    <aside class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+            <div>
+                <h2>MY CART</h2>
+                <p>Zinster Bistro</p>
+            </div>
+            <button class="cart-close" onclick="closeCart()">✕</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <!-- Cart products appear here -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <strong id="cartTotal">₱0.00</strong>
+            </div>
+
+            <button class="checkout-btn" onclick="checkoutCart()">
+                PROCEED TO CHECKOUT
+            </button>
+
+            <button class="continue-btn" onclick="closeCart()">
+                CONTINUE SHOPPING
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- LOGOUT CONFIRMATION POPUP -->
+    <div class="logout-overlay" id="logoutPopup">
+        <div class="logout-box">
+
+            <h2>Confirm Logout</h2>
+
+            <p>Are you sure you want to log out?</p>
+
+            <div class="logout-buttons">
+                <button class="cancel-logout" onclick="closeLogoutPopup()">
+                    NO
+                </button>
+
+                <button class="confirm-logout" onclick="confirmLogout()">
+                    YES
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // PRODUCT IMAGE FILES
+        const productImages = {
+            "steak": "STEAK.jpg",
+            "chicken wings": "CHICKEN WINGS.jpg",
+            "pork belly": "PORK BELLY.avif",
+            "grilled chicken": "GRILLED CHICKEN.jpg",
+            "spaghetti": "SPAGETTI.jpg",
+            "fried chicken": "FRIED CHICKEN.avif",
+            "bihon express": "BIHON EXPRESS.jpg",
+            "carbonara": "CARBONARA.jpg",
+            "burger": "BURGER.avif",
+            "fries": "FRIES.avif",
+            "ice cream": "ICE CREAM.jpg",
+            "halo-halo": "HALOHALO.jpg",
+            "chocolate waffle": "CHOCOLATE WAFFLE.webp",
+            "wine": "WINE.jpg",
+            "juice": "JUICE.jpg",
+            "coke": "COKE.jpg"
+        };
+
+
+        // AUTOMATIC LOG IN / LOG OUT BUTTON
+        function updateAuthButton() {
+
+            const authButton = document.getElementById("authButton");
+            const loggedIn = localStorage.getItem("zinsterLoggedIn");
+
+            if (loggedIn) {
+                authButton.textContent = "Log Out";
+                authButton.href = "#";
+            } else {
+                authButton.textContent = "Log In";
+                authButton.href = "login.html";
+            }
+        }
+
+
+        // OPEN LOGOUT POPUP
+        function openLogoutPopup() {
+            document.getElementById("logoutPopup").classList.add("active");
+        }
+
+
+        // CLOSE LOGOUT POPUP
+        function closeLogoutPopup() {
+            document.getElementById("logoutPopup").classList.remove("active");
+        }
+
+
+        // CONFIRM LOGOUT
+        function confirmLogout() {
+
+            localStorage.removeItem("zinsterLoggedIn");
+
+            // RETURN TO HOMEPAGE
+            window.location.href = "index.html";
+        }
+
+
+        // HANDLE LOG IN / LOG OUT BUTTON
+        document.getElementById("authButton").addEventListener("click", function(e) {
+
+            const loggedIn = localStorage.getItem("zinsterLoggedIn");
+
+            if (loggedIn) {
+                e.preventDefault();
+                openLogoutPopup();
+            }
+
+        });
+
+
+        // GET CART
+        function getCart() {
+            try {
+                const cart = JSON.parse(localStorage.getItem("zinsterCart")) || [];
+                return Array.isArray(cart) ? cart : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+
+        // SAVE CART
+        function saveCart(cart) {
+            localStorage.setItem("zinsterCart", JSON.stringify(cart));
+            renderCart();
+        }
+
+
+        // ADD PRODUCT TO CART
+        function orderNow(productName, price) {
+
+            const loggedIn = localStorage.getItem("zinsterLoggedIn");
+
+            if (!loggedIn) {
+                alert("Please log in first before ordering.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            let cart = getCart();
+
+            let existing = cart.find(item => item.name === productName);
+
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: Number(price),
+                    quantity: 1
+                });
+            }
+
+            saveCart(cart);
+
+            // AUTOMATICALLY OPEN SIDEBAR
+            openCart();
+        }
+
+
+        // OPEN CART
+        function openCart() {
+            document.getElementById("cartSidebar").classList.add("active");
+            document.getElementById("cartOverlay").classList.add("active");
+            renderCart();
+        }
+
+
+        // CLOSE CART
+        function closeCart() {
+            document.getElementById("cartSidebar").classList.remove("active");
+            document.getElementById("cartOverlay").classList.remove("active");
+        }
+
+
+        // DISPLAY CART
+        function renderCart() {
+
+            const cart = getCart();
+            const cartItems = document.getElementById("cartItems");
+
+            let total = 0;
+            let count = 0;
+
+            cartItems.innerHTML = "";
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <h2>🛒</h2>
+                        <p>Your cart is empty.</p>
+                        <p>Choose your favorite meals!</p>
+                    </div>
+                `;
+            }
+
+            cart.forEach((item, index) => {
+
+                const subtotal = Number(item.price) * Number(item.quantity);
+
+                total += subtotal;
+                count += Number(item.quantity);
+
+                const imageName = productImages[item.name.toLowerCase()] || "";
+
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+
+                        <img src="${imageName}"
+                             alt="${item.name}"
+                             onerror="this.style.display='none'">
+
+                        <div class="cart-item-info">
+
+                            <h3>${item.name}</h3>
+
+                            <p>₱${Number(item.price).toFixed(2)}</p>
+
+                            <div class="quantity-controls">
+
+                                <button onclick="changeQuantity(${index}, -1)">−</button>
+
+                                <span>${item.quantity}</span>
+
+                                <button onclick="changeQuantity(${index}, 1)">+</button>
+
+                            </div>
+
+                            <button class="remove-btn"
+                                onclick="removeItem(${index})">
+                                Remove
+                            </button>
+
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById("cartCount").textContent = count;
+
+            document.getElementById("cartTotal").textContent =
+                "₱" + total.toFixed(2);
+        }
+
+
+        // CHANGE QUANTITY
+        function changeQuantity(index, amount) {
+
+            let cart = getCart();
+
+            if (!cart[index]) return;
+
+            cart[index].quantity += amount;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            saveCart(cart);
+        }
+
+
+        // REMOVE PRODUCT
+        function removeItem(index) {
+
+            let cart = getCart();
+
+            cart.splice(index, 1);
+
+            saveCart(cart);
+        }
+
+
+        // CHECKOUT
+        function checkoutCart() {
+
+            const cart = getCart();
+
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            window.location.href = "checkout.html";
+        }
+
+
+        // LOAD CART WHEN PAGE OPENS
+        updateAuthButton();
+        renderCart();
+
+    </script>
+
+</body>
+</html>
