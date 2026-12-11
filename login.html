@@ -249,18 +249,23 @@ document.getElementById("registerForm").addEventListener("submit", function(e) {
     }
 
     // SAVE NEW ACCOUNT
-    users.push({
-        email: email,
-        password: password
-    });
-
-    localStorage.setItem("zinsterUsers", JSON.stringify(users));
-
-    popupAction = "register";
-    showPopup("Register Successfully!!!");
-
-    this.reset();
+    
+// SAVE NEW ACCOUNT
+users.push({
+    email: email,
+    password: password
 });
+
+localStorage.setItem("zinsterUsers", JSON.stringify(users));
+
+// AUTOMATICALLY LOG IN AFTER REGISTRATION
+localStorage.setItem("zinsterLoggedIn", email);
+
+popupAction = "register";
+showPopup("Register Successfully!!!");
+
+this.reset();
+
 
 
 // LOGIN ACCOUNT
