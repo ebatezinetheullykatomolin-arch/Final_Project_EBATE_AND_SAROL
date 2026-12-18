@@ -1044,3 +1044,151 @@ button {
     border-radius: 12px;
 }
 
+
+/* ==============================
+   PRODUCT INFORMATION TABLE
+============================== */
+
+.menu-table {
+    padding: 60px 7%;
+    background: #210600;
+    color: #fff4d4;
+    text-align: center;
+}
+
+.menu-table h2 {
+    color: #e4b84f;
+    margin-bottom: 25px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.menu-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.menu-table th,
+.menu-table td {
+    border: 1px solid #e4b84f;
+    padding: 15px;
+    text-align: left;
+}
+
+.menu-table th {
+    background: #e4b84f;
+    color: #160900;
+    text-align: center;
+}
+
+.menu-table td {
+    background: #291201;
+    color: #fff4d4;
+}
+
+.menu-table tr:hover td {
+    background: #3b1c08;
+}
+
+/* MOBILE TABLE */
+@media (max-width: 600px) {
+    .menu-table {
+        padding: 40px 5%;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .menu-table table {
+        min-width: 600px;
+    }
+}
+
+/* LOGOUT POPUP */
+.logout-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.logout-overlay.active {
+    display: flex;
+}
+
+.logout-box {
+    width: 100%;
+    max-width: 380px;
+    background: #2a120a;
+    border: 1px solid #e4b84f;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px #0009;
+}
+
+.logout-box h2 {
+    color: #f7d987;
+    margin-bottom: 12px;
+}
+
+.logout-box p {
+    color: #fff4d4;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.logout-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.logout-buttons button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-logout {
+    background: transparent;
+    color: #f7d987;
+    border: 1px solid #e4b84f;
+}
+
+.confirm-logout {
+    background: linear-gradient(135deg, #f7d987, #dba536);
+    color: #261405;
+    border: none;
+}
+
+/* MEDIA SECTION */
+.media-section {
+    padding: 60px 7%;
+    background: #160900;
+    color: #fff4d4;
+    text-align: center;
+}
+
+.media-section h2 {
+    color: #e4b84f;
+    margin-bottom: 25px;
+}
+
+.media-section video {
+    width: 100%;
+    max-width: 600px;
+    border: 2px solid #e4b84f;
+    border-radius: 12px;
+}
+
