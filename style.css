@@ -1305,4 +1305,26 @@ button {
     color: #160900;
 }
 
+/* RESTORE ORIGINAL PRODUCT NAME STYLE */
+.menu-table .product-name-button {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #f7d987 !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: bold !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.menu-table .product-name-button:hover {
+    color: white !important;
+    text-decoration: underline;
+}
 
