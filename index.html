@@ -6,130 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zinster Bistro</title>
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        /* LOGOUT POPUP */
-        .logout-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            padding: 20px;
-        }
-
-        .logout-overlay.active {
-            display: flex;
-        }
-
-        .logout-box {
-            width: 100%;
-            max-width: 380px;
-            background: #2a120a;
-            border: 1px solid #e4b84f;
-            border-radius: 14px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 10px 30px #0009;
-        }
-
-        .logout-box h2 {
-            color: #f7d987;
-            margin-bottom: 12px;
-        }
-
-        .logout-box p {
-            color: #fff4d4;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
-
-        .logout-buttons {
-            display: flex;
-            gap: 12px;
-        }
-
-        .logout-buttons button {
-            flex: 1;
-            padding: 12px;
-            border-radius: 22px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .cancel-logout {
-            background: transparent;
-            color: #f7d987;
-            border: 1px solid #e4b84f;
-        }
-
-        .confirm-logout {
-            background: linear-gradient(135deg, #f7d987, #dba536);
-            color: #261405;
-            border: none;
-        }
-
-        /* TABLE SECTION */
-        .menu-table {
-            padding: 60px 7%;
-            background: #210600;
-            color: #fff4d4;
-            text-align: center;
-        }
-
-        .menu-table h2,
-        .media-section h2 {
-            color: #e4b84f;
-            margin-bottom: 25px;
-        }
-
-        .menu-table table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .menu-table th,
-        .menu-table td {
-            border: 1px solid #e4b84f;
-            padding: 15px;
-        }
-
-        .menu-table th {
-            background: #e4b84f;
-            color: #160900;
-        }
-
-        .menu-table td {
-            background: #291201;
-        }
-
-        /* MEDIA SECTION */
-        .media-section {
-            padding: 60px 7%;
-            background: #160900;
-            color: #fff4d4;
-            text-align: center;
-        }
-
-        .media-section video {
-            width: 100%;
-            max-width: 600px;
-            border: 2px solid #e4b84f;
-            border-radius: 12px;
-        }
-
-        @media (max-width: 600px) {
-            .menu-table {
-                overflow-x: auto;
-            }
-
-            .menu-table table {
-                min-width: 500px;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -481,88 +357,90 @@
                 </tr>
             </thead>
 
-            <tbody>
-                <tr>
-                    <td>Steak</td>
-                    <td>Tender and flavorful steak cooked to perfection.</td>
-                    <td>₱250</td>
-                </tr>
-                <tr>
-                    <td>Chicken Wings</td>
-                    <td>Crispy and delicious chicken wings with savory flavor.</td>
-                    <td>₱120</td>
-                </tr>
-                <tr>
-                    <td>Pork Belly</td>
-                    <td>Juicy pork belly cooked with delicious seasoning.</td>
-                    <td>₱180</td>
-                </tr>
-                <tr>
-                    <td>Grilled Chicken</td>
-                    <td>Grilled chicken with a tasty and savory marinade.</td>
-                    <td>₱160</td>
-                </tr>
-                <tr>
-                    <td>Spaghetti</td>
-                    <td>Classic spaghetti served with flavorful sauce.</td>
-                    <td>₱140</td>
-                </tr>
-                <tr>
-                    <td>Fried Chicken</td>
-                    <td>Golden and crispy fried chicken with a juicy inside.</td>
-                    <td>₱130</td>
-                </tr>
-                <tr>
-                    <td>Bihon Express</td>
-                    <td>Delicious bihon noodles mixed with tasty ingredients.</td>
-                    <td>₱120</td>
-                </tr>
-                <tr>
-                    <td>Carbonara</td>
-                    <td>Creamy pasta with a rich and satisfying sauce.</td>
-                    <td>₱150</td>
-                </tr>
-                <tr>
-                    <td>Burger</td>
-                    <td>A tasty burger served with a flavorful filling.</td>
-                    <td>₱150</td>
-                </tr>
-                <tr>
-                    <td>Fries</td>
-                    <td>Crispy golden fries perfect for snack time.</td>
-                    <td>₱80</td>
-                </tr>
-                <tr>
-                    <td>Ice Cream</td>
-                    <td>Sweet and creamy dessert to satisfy your cravings.</td>
-                    <td>₱70</td>
-                </tr>
-                <tr>
-                    <td>Halo-halo</td>
-                    <td>Refreshing Filipino dessert with mixed sweet ingredients.</td>
-                    <td>₱90</td>
-                </tr>
-                <tr>
-                    <td>Waffle Chocolate</td>
-                    <td>Delicious waffle topped with sweet chocolate.</td>
-                    <td>₱100</td>
-                </tr>
-                <tr>
-                    <td>Wine</td>
-                    <td>A drink option to complement your dining experience.</td>
-                    <td>₱200</td>
-                </tr>
-                <tr>
-                    <td>Juice</td>
-                    <td>Refreshing juice perfect for every meal.</td>
-                    <td>₱60</td>
-                </tr>
-                <tr>
-                    <td>Coke</td>
-                    <td>Chilled soft drink to refresh your day.</td>
-                    <td>₱50</td>
-                </tr>
-            </tbody>
+            
+<tbody>
+    <tr>
+        <td><button class="table-product" data-name="Steak" data-image="STEAK.jpg" data-description="Tender and flavorful steak cooked to perfection." data-price="₱250">Steak</button></td>
+        <td>Tender and flavorful steak cooked to perfection.</td>
+        <td>₱250</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Chicken Wings" data-image="CHICKEN WINGS.jpg" data-description="Crispy and delicious chicken wings with savory flavor." data-price="₱120">Chicken Wings</button></td>
+        <td>Crispy and delicious chicken wings with savory flavor.</td>
+        <td>₱120</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Pork Belly" data-image="PORK BELLY.avif" data-description="Juicy pork belly cooked with delicious seasoning." data-price="₱180">Pork Belly</button></td>
+        <td>Juicy pork belly cooked with delicious seasoning.</td>
+        <td>₱180</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Grilled Chicken" data-image="GRILLED CHICKEN.jpg" data-description="Grilled chicken with a tasty and savory marinade." data-price="₱160">Grilled Chicken</button></td>
+        <td>Grilled chicken with a tasty and savory marinade.</td>
+        <td>₱160</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Spaghetti" data-image="SPAGETTI.jpg" data-description="Classic spaghetti served with flavorful sauce." data-price="₱140">Spaghetti</button></td>
+        <td>Classic spaghetti served with flavorful sauce.</td>
+        <td>₱140</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Fried Chicken" data-image="FRIED CHICKEN.avif" data-description="Golden and crispy fried chicken with a juicy inside." data-price="₱130">Fried Chicken</button></td>
+        <td>Golden and crispy fried chicken with a juicy inside.</td>
+        <td>₱130</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Bihon Express" data-image="BIHON EXPRESS.jpg" data-description="Delicious bihon noodles mixed with tasty ingredients." data-price="₱120">Bihon Express</button></td>
+        <td>Delicious bihon noodles mixed with tasty ingredients.</td>
+        <td>₱120</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Carbonara" data-image="CARBONARA.jpg" data-description="Creamy pasta with a rich and satisfying sauce." data-price="₱150">Carbonara</button></td>
+        <td>Creamy pasta with a rich and satisfying sauce.</td>
+        <td>₱150</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Burger" data-image="BURGER.avif" data-description="A tasty burger served with a flavorful filling." data-price="₱150">Burger</button></td>
+        <td>A tasty burger served with a flavorful filling.</td>
+        <td>₱150</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Fries" data-image="FRIES.avif" data-description="Crispy golden fries perfect for snack time." data-price="₱80">Fries</button></td>
+        <td>Crispy golden fries perfect for snack time.</td>
+        <td>₱80</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Ice Cream" data-image="ICE CREAM.jpg" data-description="Sweet and creamy dessert to satisfy your cravings." data-price="₱70">Ice Cream</button></td>
+        <td>Sweet and creamy dessert to satisfy your cravings.</td>
+        <td>₱70</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Halo-halo" data-image="HALOHALO.jpg" data-description="Refreshing Filipino dessert with mixed sweet ingredients." data-price="₱90">Halo-halo</button></td>
+        <td>Refreshing Filipino dessert with mixed sweet ingredients.</td>
+        <td>₱90</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Waffle Chocolate" data-image="CHOCOLATE WAFFLE.webp" data-description="Delicious waffle topped with sweet chocolate." data-price="₱100">Waffle Chocolate</button></td>
+        <td>Delicious waffle topped with sweet chocolate.</td>
+        <td>₱100</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Wine" data-image="WINE.jpg" data-description="A drink option to complement your dining experience." data-price="₱200">Wine</button></td>
+        <td>A drink option to complement your dining experience.</td>
+        <td>₱200</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Juice" data-image="JUICE.jpg" data-description="Refreshing juice perfect for every meal." data-price="₱60">Juice</button></td>
+        <td>Refreshing juice perfect for every meal.</td>
+        <td>₱60</td>
+    </tr>
+    <tr>
+        <td><button class="table-product" data-name="Coke" data-image="COKE.jpg" data-description="Chilled soft drink to refresh your day." data-price="₱50">Coke</button></td>
+        <td>Chilled soft drink to refresh your day.</td>
+        <td>₱50</td>
+    </tr>
+</tbody>
+
         </table>
     </div>
 
@@ -586,6 +464,23 @@
     </section>
 
 </main>
+
+
+<!-- PRODUCT IMAGE POPUP -->
+<div class="product-popup" id="productPopup">
+    <div class="product-popup-box">
+        <button class="close-product-popup" id="closeProductPopup">&times;</button>
+
+        <img src="" alt="Product Image" id="popupProductImage">
+
+        <div class="popup-product-info">
+            <h2 id="popupProductName"></h2>
+            <p id="popupProductDescription"></p>
+            <h3 id="popupProductPrice"></h3>
+        </div>
+    </div>
+</div>
+
 
 <!-- LOGOUT CONFIRMATION POPUP -->
 <div class="logout-overlay" id="logoutPopup">
@@ -675,6 +570,54 @@
             openLogoutPopup();
         }
     });
+
+
+    // PRODUCT TABLE IMAGE POPUP
+    const productPopup = document.getElementById("productPopup");
+
+    const tableProducts = document.querySelectorAll(".table-product");
+
+    tableProducts.forEach(product => {
+        product.addEventListener("click", function() {
+
+            document.getElementById("popupProductName").textContent =
+                this.dataset.name;
+
+            document.getElementById("popupProductImage").src =
+                this.dataset.image;
+
+            document.getElementById("popupProductImage").alt =
+                this.dataset.name;
+
+            document.getElementById("popupProductDescription").textContent =
+                this.dataset.description;
+
+            document.getElementById("popupProductPrice").textContent =
+                this.dataset.price;
+
+            productPopup.classList.add("active");
+        });
+    });
+
+    // CLOSE PRODUCT POPUP
+    document.getElementById("closeProductPopup").addEventListener("click", function() {
+        productPopup.classList.remove("active");
+    });
+
+    // CLOSE WHEN CLICKING OUTSIDE THE POPUP
+    productPopup.addEventListener("click", function(event) {
+        if (event.target === productPopup) {
+            productPopup.classList.remove("active");
+        }
+    });
+
+    // CLOSE USING ESCAPE KEY
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            productPopup.classList.remove("active");
+        }
+    });
+
 
     // CHECK LOGIN STATUS WHEN PAGE LOADS
     updateAuthButton();
